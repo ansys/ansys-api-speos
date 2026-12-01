@@ -49,9 +49,18 @@ message Result {
 		string name = 1; // Result name
 		string description = 2; // Result description
 		map<string, string> metadata = 3; // User defined metadata
-		LayerProperties layer_properties = 4;
-		ansys.api.speos.common.v1.DataDoubles wavelengths = 5; // The wavelengths layers. (nm) for spectral separation only.
-		OptionDependentData option_dependent_data = 6; // Values that depend on the options provided as input
+		TrueColorAvailable has_true_color = 4; // The result may be displayed with true colors
+		bool has_photometric_data = 5; // Photometric data are available
+		bool has_radiometric_data = 6; // Radiometric data are available
+		bool has_colorimetric_data = 7; // Photometric, Radiometric and Colorimetric data are available
+		bool has_spectral_data = 8; // Photometric, Radiometric, Colorimetric and spectral data are available
+		LayerProperties layer_properties = 9;
+		ansys.api.speos.common.v1.DataDoubles wavelengths = 10; // The wavelengths layers. (nm) for spectral separation only.
+		OptionDependentData option_dependent_data = 11; // Values that depend on the options provided as input
+
+		message TrueColorAvailable {
+			bool has_human_vision = 1; // The result may be displayed with a color scale based on human vision (only for spectral maps)
+		}
 
 		// Layer properties
 		message LayerProperties{
