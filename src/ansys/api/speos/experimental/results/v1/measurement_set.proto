@@ -214,8 +214,9 @@ message MeasurementSet {
 				optional double iso_level = 13; // Required for measuring range. Value must be expressed in the result storage unit
 				optional double threshold_min = 14; // Value must be expressed in the result storage unit
 				optional double threshold_max = 15; // Value must be expressed in the result storage unit
-				optional string warning = 16; // Where applicable, indicates incompatibility between area definition and context (output only)
-				repeated Measure measures = 17; // List of measures
+				optional bool gridview_compatible = 16; // Indicates whether the grid view should display this area, in accordance with regulations (ignored in a request)
+				optional string warning = 17; // Where applicable, indicates incompatibility between area definition and context (output only)
+				repeated Measure measures = 18; // List of measures
 			}
 
 			oneof xmp_area_or_global_rule {
