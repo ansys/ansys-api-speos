@@ -99,7 +99,7 @@ message MeasurementSet {
 					LimitEvaluation evaluation_max = 6; // Evaluation of the max part of the constraint (ignored in a request)
 					string warning_max = 7; // Indicates that something has prevented the limit from being evaluated (output only)
 				}
-				optional float confidence_level = 8; // Confidence level may not be available (ignored in a request)	
+				optional float confidence_level_ratio = 8; // Confidence level ratio, in range [0., 1.]. Not available if there is no standard_deviation. (ignored in a request)
 			}
 
 			enum RuleStatus {
