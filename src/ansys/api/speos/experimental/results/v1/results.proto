@@ -1,4 +1,4 @@
-// (c) 2026 ANSYS, Inc. Unauthorized use, distribution, or duplication is prohibited.
+//(c) 2026 ANSYS, Inc. Unauthorized use, distribution, or duplication is prohibited.
 
 // Experimental Feature: This service is under active development. Bugs are expected, 
 // protobuf definitions may evolve, and breaking API changes may occur at any time. 
@@ -43,15 +43,33 @@ message GetMapValues_Request {
 	optional bool colorimetric_data = 6; // Boolean to get the colorimetric_data in response stream (only for map that contains such data).
 }
 
-message Result {
+// Description of a Header of a result: information common to all result types and data specific of the sensor.
+message Header {
+	Common common = 1; // Information common to all result types
+	Sensor sensor = 2; // Sensor information associated with the result
+
 	message Common {
 		// Result information
 		string name = 1; // Result name
 		string description = 2; // Result description
 		map<string, string> metadata = 3; // User defined metadata
-		LayerProperties layer_properties = 4;
-		ansys.api.speos.common.v1.DataDoubles wavelengths = 5; // The wavelengths layers. (nm) for spectral separation only.
-		OptionDependentData option_dependent_data = 6; // Values that depend on the options provided as input
+		TrueColorAvailable true_color_available = 4; // Indicates if true color is available based on human vision
+		
+		bool has_photometric_data = 5; // Indicates if photometric data is available
+		bool has_radiometric_data = 6; // Indicates if radiometric data is available
+		bool has_colorimetric_data = 7; // Indicates if colorimetric data is available
+		bool has_spectral_data = 8; // Indicates if spectral data is available
+
+		bool has_stereo_mode = 9; // Indicates if stereo mode is available
+		bool has_convergence_mode = 10; // Indicates if convergence mode is available
+
+		LayerProperties layer_properties = 11;
+		ansys.api.speos.common.v1.DataDoubles wavelengths = 12; // The wavelengths layers. (nm) for spectral separation only.
+		OptionDependentData option_dependent_data = 13; // Values that depend on the options provided as input
+
+		message TrueColorAvailable {
+			bool human_vision_available	= 1; // Indicates if true color is available based on human vision
+		}
 
 		// Layer properties
 		message LayerProperties{
@@ -81,34 +99,61 @@ message Result {
 		}
 	}
 	
-	// xmp
-	message Irradiance {
-		ansys.api.speos.sensor.v2.SensorTemplate.Irradiance s_template = 1; 
-		ansys.api.speos.scene.v2.Scene.SensorInstance.IrradianceProperties properties = 2;
-	}
+	message Sensor {
 
-	message Intensity {
-		ansys.api.speos.sensor.v2.SensorTemplate.Intensity s_template = 1;
-		ansys.api.speos.scene.v2.Scene.SensorInstance.IntensityProperties properties = 2;
-	}
+		message Irradiance {
+			ansys.api.speos.sensor.v2.SensorTemplate.Irradiance s_template = 1; 
+			ansys.api.speos.scene.v2.Scene.SensorInstance.IrradianceProperties properties = 2;
+		}
+
+		message Intensity {
+			ansys.api.speos.sensor.v2.SensorTemplate.Intensity s_template = 1;
+			ansys.api.speos.scene.v2.Scene.SensorInstance.IntensityProperties properties = 2;
+		}
 	
-	message Radiance {
-		ansys.api.speos.sensor.v2.SensorTemplate.Radiance s_template = 1;
-		ansys.api.speos.scene.v2.Scene.SensorInstance.RadianceProperties properties = 2;
-	}
+		message Radiance {
+			ansys.api.speos.sensor.v2.SensorTemplate.Radiance s_template = 1;
+			ansys.api.speos.scene.v2.Scene.SensorInstance.RadianceProperties properties = 2;
+		}
 	
-	message Eye {
-		ansys.api.speos.sensor.v2.SensorTemplate.HumanEye s_template = 1;
-		ansys.api.speos.scene.v2.Scene.SensorInstance.HumanEyeProperties properties = 2;
-	}
+		message Eye {
+			ansys.api.speos.sensor.v2.SensorTemplate.HumanEye s_template = 1;
+			ansys.api.speos.scene.v2.Scene.SensorInstance.HumanEyeProperties properties = 2;
+		}
 	
-	message Camera {
-		ansys.api.speos.sensor.v2.SensorTemplate.Camera s_template = 1;
-		ansys.api.speos.scene.v2.Scene.SensorInstance.CameraProperties properties = 2;
-	}
+		message Camera {
+			ansys.api.speos.sensor.v2.SensorTemplate.Camera s_template = 1;
+			ansys.api.speos.scene.v2.Scene.SensorInstance.CameraProperties properties = 2;
+		}
 	
-	message PhysicalCamera {
-		Irradiance irradiance = 1;
+		message PhysicalCamera {
+			Irradiance irradiance = 1;
+		}
+
+		// Live preview only (no XMP file is produced by this sensor)
+		message Observer {
+			ansys.api.speos.sensor.v2.SensorTemplate.Observer s_template = 1;
+			ansys.api.speos.scene.v2.Scene.SensorInstance.ObserverProperties properties = 2;
+		}
+
+		// Live preview only (no XMP file is produced by this sensor)
+		message Immersive {
+			ansys.api.speos.sensor.v2.SensorTemplate.Immersive s_template = 1;
+			ansys.api.speos.scene.v2.Scene.SensorInstance.ImmersiveProperties properties = 2;
+		}	
+		
+		// Exactly one sensor configuration describes the sensor type and its properties.
+		oneof type
+		{
+			Camera camera = 1; // Camera sensor used for this map.
+			Irradiance irradiance = 2; // Irradiance sensor used for this map.
+			Radiance radiance = 3; // Radiance sensor used for this map.
+			Intensity intensity = 4; // Intensity sensor used for this map.
+			Eye eye = 5; // Human-eye sensor used for this map.
+			Observer observer = 6; // Observer sensor used for this map.
+			Immersive immersive = 7; // Immersive sensor used for this map.
+			PhysicalCamera physical_camera = 8; // Physical camera sensor used for this map.
+		}
 	}
 }
 
@@ -120,17 +165,6 @@ message MapChunk {
 			ColorimetricData colorimetric_data = 4; // The colorimetric_data (XYZ format), only for map that contains such data.
 		}
 
-		message Header {
-			Result.Common common = 1;
-			oneof specific_data {
-				Result.Irradiance irradiance = 2;
-				Result.Intensity intensity = 3;
-				Result.Radiance radiance = 4;
-				Result.Eye eye = 5;
-				Result.Camera camera = 6;
-				Result.PhysicalCamera physical_camera = 7;
-			}
-		}
 
 		// The display data corresponding to the map options given in request.
 		message DisplayData {

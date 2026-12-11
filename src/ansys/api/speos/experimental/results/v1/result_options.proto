@@ -36,7 +36,15 @@ message ResultOptions {
 		LightingController lighting_controller = 4; // Virtual Lighting Controller. Used only when the VLC is active
 		optional int32 selected_wavelength_index = 5; // Index of the selected wavelength for spectral separation only: -1 for all wavelengths, 0 for first wavelength, 1 for second wavelength, ...
 		optional UnitType unit_type = 6; // The values are displayed in photometric or radiometric units (for spectral maps only)
-		
+		optional MapMode map_mode = 7; // The map mode for the result display if don't use the default mode is MAP_MODE_STANDARD
+
+		enum MapMode{
+			MAP_MODE_STANDARD = 0; // Standard map mode
+			MAP_MODE_COLORIMETRIC_ERROR = 1; // Colorimetric error map mode
+			MAP_MODE_STANDARD_ERROR = 2; // Standard error map mode
+			MAP_MODE_SAMPLED_DENSITY = 3; // Sampled density map mode
+		}
+
 		message ModeVLC {} // No further data
 		
 		message ModeAllLayers {} // No further data
@@ -83,7 +91,19 @@ message ResultOptions {
 	message DisplayOptions {
 		ColorScale color_scale = 1; // Color management for displaying results
 		ansys.api.speos.experimental.results.v1.Monitor monitor = 2; // Monitor settings for displaying results
+		repeated uint32 resolutions = 3; // Resolutions (x, y) for displaying results
+		optional StereoMode stereo_mode = 4; // The stereo mode for VR sensor (immersive, observer)
+    	optional FilterMode filter_mode = 5; // The filter mode for the result display
 
+		enum FilterMode {
+			FILTER_MODE_DENOISER = 0; // Denoiser filter
+		}
+
+    	enum StereoMode {
+        	Left = 0;
+        	Right = 1;
+    	}
+		
 		message ColorScale {
 			oneof color_mode {
 				TrueColor true_color = 1; // The result is displayed with true colors
@@ -95,7 +115,7 @@ message ResultOptions {
 				ScaleModeWhitePointLuminance scale_mode_white_point_luminance = 5; // The maximum is the White Point Luminance value of the Preferences (TrueColor mode only)
 				ScaleModeCustom scale_mode_custom = 6; // The user fills levels of scale or maximum
 			}
-			optional bool logarithmic = 7; // To make the scale logarithmic (not available if ScaleModeAutofillFromRegulation or ScaleModeCustom)
+			optional bool logarithmic = 7; // To make the scale logarithmic (not available with ScaleModeAutofillFromRegulation)
 			optional bytes palette_colors = 8; // RGB24 colors, from max to min. For output and "Cold to warm" palette only: repeated color indicates location of 0 on value scale
 			optional bool iso_curve = 9; // To display the contour lines on the iso levels
 
@@ -137,7 +157,7 @@ message ResultOptions {
 			message ScaleModeWhitePointLuminance {} // No further data
 
 			message ScaleModeCustom {
-				double maximum = 2; // Maximum value expressed in the result storage unit
+				double maximum = 2; // Maximum value in the result storage unit; live preview uses this for maximum adaptation.
 				repeated double scale_levels = 3; // Values must be expressed as ratios in descending order and will be applied according to the maximum
 			}
 		}
