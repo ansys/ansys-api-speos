@@ -100,8 +100,8 @@ message ResultOptions {
 		}
 
     	enum StereoMode {
-        	Left = 0;
-        	Right = 1;
+        	STEREO_MODE_LEFT = 0;
+        	STEREO_MODE_RIGHT = 1;
     	}
 		
 		message ColorScale {
