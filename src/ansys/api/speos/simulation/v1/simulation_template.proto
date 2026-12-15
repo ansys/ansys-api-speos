@@ -50,7 +50,7 @@ message RayTracer {
 	}
 
 	message DoublePrecision {
-		uint32 smart_engine = 1; // Smart Engine value (octree depth) used to optimize the ray tracer. Default value is 11.
+		optional uint32 smart_engine = 1; // Smart Engine value (octree depth) used to optimize the ray tracer. Default value is 11.
 	}
 }
 
@@ -63,7 +63,7 @@ message DirectMCSimulationTemplate {
 	bool fast_transmission_gathering = 7; // To accelerate the simulation by neglecting the light refraction that occurs when the light is being transmitted through a transparent surface. 
 	string ambient_material_uri = 8; // To select an ambient material *.material  
 	Texture texture = 9; // To activate texture.
-	RayTracer ray_tracer = 10; // To define the ray tracer precision and Smart Engine.
+	RayTracer ray_tracer = 10; // To define the ray tracer precision and parameters, only impact CPU simulations.
 }
 
 message InverseMCSimulationTemplate {
@@ -79,7 +79,7 @@ message InverseMCSimulationTemplate {
 	bool fast_transmission_gathering = 10; // To accelerate the simulation by neglecting the light refraction that occurs when the light is being transmitted through a transparent surface.
 	string ambient_material_uri = 11; // To select an ambient material *.material
 	Texture texture = 13; // To activate texture.
-	RayTracer ray_tracer = 14; // To define the ray tracer precision and Smart Engine.
+	RayTracer ray_tracer = 14; // To define the ray tracer precision and parameters, only impact CPU simulations.
 }
 
 // Simulation template with its basic characteristics
@@ -101,7 +101,7 @@ message SimulationTemplate {
 		EnumColorimetricStandard colorimetric_standard = 4; // Default Colorimetric Standard
 		string ambient_material_uri = 5; // To define the environment in which the light will propagate (water, fog, smoke etc.). It is expressed in a .material file
 		Texture texture = 6; // To activate texture.
-		RayTracer ray_tracer = 7; // To define the ray tracer precision and Smart Engine.
+		RayTracer ray_tracer = 7; // To define the ray tracer precision and parameters, only impact CPU simulations.
 	}
 
 	// Virtual BSDF Bench
@@ -119,7 +119,7 @@ message SimulationTemplate {
 
 		ansys.api.speos.sensor.v1.WavelengthsRange wavelengths_range = 11; // 
 		Sensor sensor = 12; // Sensor definition
-		RayTracer ray_tracer = 13; // To define the ray tracer precision and Smart Engine.
+		RayTracer ray_tracer = 13; // To define the ray tracer precision and parameters, only impact CPU simulations.
 
 		message SourceSamplingUniformIsotropic{
 			uint32 theta_sampling = 1; // Number of samples created along the polar angle Theta (around the normal Z-axis) in the range [0,90] degrees, with a minimum value of 2 degrees. Each sample represents the position of the source on Theta.
