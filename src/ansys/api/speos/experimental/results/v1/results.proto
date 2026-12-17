@@ -53,13 +53,12 @@ message Header {
 		string name = 1; // Result name
 		string description = 2; // Result description
 		map<string, string> metadata = 3; // User defined metadata
-		TrueColorAvailable true_color_available = 4; // Indicates if true color is available based on human vision
+		TrueColorAvailable has_true_color = 4; // The result may be displayed with true colors
+		bool has_photometric_data = 5; // Photometric data are available
+		bool has_radiometric_data = 6; // Radiometric data are available
+		bool has_colorimetric_data = 7; // Photometric, Radiometric and Colorimetric data are available
+		bool has_spectral_data = 8; // Photometric, Radiometric, Colorimetric and spectral data are available
 		
-		bool has_photometric_data = 5; // Indicates if photometric data is available
-		bool has_radiometric_data = 6; // Indicates if radiometric data is available
-		bool has_colorimetric_data = 7; // Indicates if colorimetric data is available
-		bool has_spectral_data = 8; // Indicates if spectral data is available
-
 		bool has_stereo_mode = 9; // Indicates if stereo mode is available
 		bool has_convergence_mode = 10; // Indicates if convergence mode is available
 
@@ -68,7 +67,7 @@ message Header {
 		OptionDependentData option_dependent_data = 13; // Values that depend on the options provided as input
 
 		message TrueColorAvailable {
-			bool human_vision_available	= 1; // Indicates if true color is available based on human vision
+			bool has_human_vision = 1; // The result may be displayed with a color scale based on human vision (only for spectral maps)
 		}
 
 		// Layer properties
@@ -224,6 +223,7 @@ message AreasSetting {
 			optional double iso_level = 16; // Required for measuring range. Value must be expressed in the result storage unit
 			optional double threshold_min = 17; // Value must be expressed in the result storage unit
 			optional double threshold_max = 18; // Value must be expressed in the result storage unit
+			bool enable_line_series = 19; // If true, line series are computed and returned in the MeasurementSet's line_series field
 		}
 
 		repeated XMPArea xmp_areas = 1; // Areas for XMP result
