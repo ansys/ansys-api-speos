@@ -46,6 +46,7 @@ message Job {
 		STOPPED = 3;
 		FINISHED = 4;
 		IN_ERROR = 5;
+		STARTING = 6;
 	}
 
 	// If timeline is applied to the job, fill Timeline message.
