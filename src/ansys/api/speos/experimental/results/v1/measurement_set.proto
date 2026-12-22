@@ -37,6 +37,7 @@ message MeasurementSet {
 			MAGNITUDE_L_STAR_COLOR = 16;	// L*u*v*
 			MAGNITUDE_DIMENSION = 17;		// Dimension
 			MAGNITUDE_GLARE = 18;			// Glare
+			MAGNITUDE_CUT_OFF_SHARPNESS = 19; // The operator's sharp cut-off gradient is applied (only available for intensity magnitude)
 		}
 
 		enum Type {
@@ -115,7 +116,6 @@ message MeasurementSet {
 
 		Magnitude magnitude = 1;
 		string magnitude_display_name = 2; // Output only
-		bool cut_off_sharpness = 3; // Indicates whether the operator's sharp cut-off gradient is applied (only available for intensity magnitude)
 		Type type = 4; // Maximum, minimum, average, etc...
 		string type_display_name = 5; // Output only
 		oneof measurement_result {
